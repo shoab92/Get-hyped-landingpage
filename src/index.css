@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, bumblebee --prefersdark, cupcake;
+}
+.body{
+    background: #faf4ec;
+}
+
+
+body, html, #root {
+  background-color: #faf4ec !important;
+  min-height: 100vh;
+}
+
+
+.btn.bt-angular {
+  display: inline-flex;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  color: #111111;
+  background: white;
+  padding: 10px 18px 8px 18px;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0px #000000;
+  border: 3px solid #000000;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  line-height: 1;
+}
+
+.btn.bt-angular span:first-child {
+  font-size: 1.35rem;        /* GET - smaller */
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-right: 3px;
+}
+
+.btn.bt-angular span:last-child {
+  font-size: 2.45rem;        /* HYPED - much bigger */
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 0.85;
+}
+
+/* Hover effect - feels premium and angular */
+.btn.bt-angular:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.get-results-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #ecb6fa;
+  padding: 12px 20px;
+  font-weight: 600;
+  color: #111;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.get-results-btn:hover {
+  background-color: #e0a0f0;
+  transform: translateY(-2px);     /* nice lift effect */
+  box-shadow: 0 10px 20px rgba(236, 182, 250, 0.4);
+  transform: rotate(-8deg)
+}
+
+/* .get-results-btn .fire {
+  background-color: white;
+  padding: 8px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease;
+} */
+
+/* .get-results-btn:hover .fire {
+  transform: rotate(45deg);
+} */
+
+
+
+.nav-btn {
+  position: relative;
+  overflow: hidden;
+  background: transparent;           /* or your original bg color */
+  color: #111;                       /* default text color */
+  /* border: 2px solid #111;            optional: add border for better look */
+  transition: color 0.4s ease;
+  z-index: 1;
+}
+
+
+/* First layer (orange fill) */
+.nav-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: #d25806;
+  transition: height 0.2s ease;
+  z-index: -2;
+}
+/* Second layer (black override) */
+.nav-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: #111111;
+  transition: height 0.4s ease 0.1s; /* delay */
+  z-index: -1;
+}
+/* Hover effect */
+.nav-btn:hover::before {
+  height: 100%;
+}
+.nav-btn:hover::after {
+    height: 100%;
+    color: white;
+}
+.nav-btn {
+  position: relative;
+  overflow: hidden;
+  transition: color 0.2s ease 0.1s; /* sync with black layer */
+}
+/* Change text color */
+.nav-btn:hover {
+  color: white;
+  animation: bounceText 0.4s ease;
+}
+
+
+/* CARD BASE */
+.card {
+  @apply relative w-[320px] h-[420px] overflow-hidden rounded-2xl border-4 shadow-lg transition-all duration-500;
+}
+
+/* SCALE ON HOVER */
+.card:hover {
+  transform: scale(1.06);
+}
+
+/* VIDEO */
+.card-video {
+  @apply w-full h-full object-cover;
+}
+
+/* OVERLAY (BOTTOM COLOR BLOCK) */
+.card-overlay {
+  @apply absolute bottom-0 left-0 w-full p-6 text-white transition-all duration-500;
+}
+
+/* SLIDE EFFECT */
+.card-overlay {
+  transform: translateY(30%);
+}
+
+.card:hover .card-overlay {
+  transform: translateY(0%);
+}
+
+/* TAG BUTTON */
+.tag {
+  @apply bg-white/20 px-4 py-1 rounded-full text-sm backdrop-blur-sm;
+}
+
+/* ARROW BUTTON */
+.arrow {
+  @apply w-9 h-9 bg-white text-black flex items-center justify-center rounded-full transition-transform duration-300;
+}
+
+.card:hover .arrow {
+  transform: rotate(45deg);
+}
+
+/* Infinite Horizontal Scroll */
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.card-container {
+    display: flex;
+    gap: 20px;
+    animation: scroll 25s linear infinite;   /* Normal speed */
+    width: max-content;
+    transition: transform 0.4s ease-out;
+}
+
+/* On Hover: Faster speed + slight zoom out */
+.card-container:hover {
+    animation: scroll 14s linear infinite;   /* Faster movement */
+    transform: scale(0.9);                   /* 10% zoom out */
+}
+
+/* Optional: Make it a bit smoother on mobile */
+@media (max-width: 768px) {
+    .card-container:hover {
+        animation: scroll 16s linear infinite;
+    }
+}
